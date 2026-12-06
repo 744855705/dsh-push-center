@@ -14,8 +14,6 @@
           authorizationRequired: true
           confirmationRequired: true
           todoProgress: true
-        notify:
-          channels: []
         push:
           defaultChannel: ''
           replyTimeoutMs: 120000

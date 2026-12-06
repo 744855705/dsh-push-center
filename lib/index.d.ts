@@ -11,4 +11,3 @@ export type { PluginConfig };
  * @param patch - configuration from the profile patch layer.
  */
 export declare function apply(rawCtx: unknown, patch: PluginConfig): Promise<void>;
-export default apply;

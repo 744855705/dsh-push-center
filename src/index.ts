@@ -181,5 +181,3 @@ export async function apply(rawCtx: unknown, patch: PluginConfig): Promise<void>
 
   logger.info('[push] ready with %d channel(s)', channels.length)
 }
-
-export default apply

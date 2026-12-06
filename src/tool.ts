@@ -63,6 +63,7 @@ function rowsOf(report: SendReport): DeliveredRow[] {
 export function createPushTool(deps: PushToolDeps) {
   return defineTool({
     name: 'push_message',
+    environment: 'independent',
     description: [
       'Send a proactive message to a configured chat channel (WeChat, WeCom AI bot, WeCom group bot).',
       'Omit channel to use the configured default channel.',

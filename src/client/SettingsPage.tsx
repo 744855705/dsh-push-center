@@ -1,5 +1,5 @@
 /** The Push settings page: a channel menu on the left, one topic on the right. */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 import QRCode from 'qrcode'
 import type { Config } from '../config.js'
 import type { RpcCall, RpcResult } from './index.js'
@@ -95,7 +95,7 @@ const EVENT_KEYS = ['conversationCompleted', 'conversationPaused', 'conversation
 type SectionId = (typeof SECTIONS)[number]['id']
 
 /** The page component. */
-export function SettingsPage(props: SettingsPageProps): JSX.Element {
+export function SettingsPage(props: SettingsPageProps): ReactElement {
   const { t, rpcCall, channel, endpoints } = props
   const [section, setSection] = useState<SectionId>('general')
   const [config, setConfig] = useState<Config | null>(null)
@@ -208,7 +208,7 @@ export function SettingsPage(props: SettingsPageProps): JSX.Element {
   const dirty = useMemo(() => config !== null && draft !== null && JSON.stringify(config) !== JSON.stringify(draft), [config, draft])
 
   /** One action: the button, and its own line underneath for the outcome. */
-  const action = (key: string, label: string, onClick: () => void, primary = false): JSX.Element => (
+  const action = (key: string, label: string, onClick: () => void, primary = false): ReactElement => (
     <div style={S.action}>
       <button style={primary ? S.primary : S.button} onClick={onClick}>{label}</button>
       <div style={S.note}>{notes[key] ?? ''}</div>
@@ -272,7 +272,7 @@ export function SettingsPage(props: SettingsPageProps): JSX.Element {
   const update = (next: Config): void => { setDraft(next) }
 
   /** One option per enabled channel; both recipient selects render the same list. */
-  const enabledChannelOptions = (value: Config): JSX.Element => (
+  const enabledChannelOptions = (value: Config): ReactElement => (
     <>
       {value.channels.wechat.enabled ? <option value="wechat">{t('wechat.title')}</option> : null}
       {value.channels['wecom-aibot'].enabled ? <option value="wecom-aibot">{t('wecomAibot.title')}</option> : null}
@@ -290,7 +290,7 @@ export function SettingsPage(props: SettingsPageProps): JSX.Element {
   const knownChats = (list: readonly { id: string }[] | undefined): string =>
     (list ?? []).map((target) => target.id).join(', ') || t('channel.noTargetHint')
 
-  const targetsLine = (list: readonly { id: string }[] | undefined): JSX.Element => (
+  const targetsLine = (list: readonly { id: string }[] | undefined): ReactElement => (
     <div style={S.hint}>{t('channel.knownChats')}: {knownChats(list)}</div>
   )
 
@@ -402,7 +402,7 @@ export function SettingsPage(props: SettingsPageProps): JSX.Element {
     </Section>
   )
 
-  const verifyRow = (label: string, value: string): JSX.Element => (
+  const verifyRow = (label: string, value: string): ReactElement => (
     <div style={S.row}>
       <span style={S.label}>{label}</span>
       <span style={S.hint}>{value}</span>
@@ -485,7 +485,7 @@ export function SettingsPage(props: SettingsPageProps): JSX.Element {
         <div style={S.footer}>
           {action('save', saving ? t('saving') : t('save'), () => { void save() }, true)}
           <div style={{ ...S.note, minHeight: '16px' }}>{saved ? t('saved') : dirty ? t('dirty') : ''}</div>
-          {error === null ? null : <div style={{ ...S.note, color: 'var(--dsw-alias-text-danger, #dc2626)' }}>{error}</div>}
+          {error === null ? null : <div style={{ ...S.note, color: 'var(--dsw-alias-state-error-primary, #dc2626)' }}>{error}</div>}
         </div>
       </div>
     </div>

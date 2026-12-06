@@ -17,7 +17,7 @@
 
     dsh plugin --profile web add github:744855705/dsh-push-center
 
-前置条件：Node ≥ 20、DSH ≥ 0.2.3-alpha.2。仓库里**直接包含构建产物**（`lib/`、`client/client.js`），
+前置条件：Node ≥ 20、DSH `^0.2.3-alpha.2`（即 ≥ 0.2.3-alpha.2 且 < 0.3.0，与 `engines.dsh` 一致）。仓库里**直接包含构建产物**（`lib/`、`client/client.js`），
 安装过程不跑任何构建脚本，因此不需要改 pnpm 的 `allowBuilds`；装完重启 DSH 即可。
 
 也可以从本地包或本地源码目录安装：

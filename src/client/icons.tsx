@@ -4,6 +4,8 @@
  * and Lucide (settings, webhook, ISC). Each mark is a 24x24 single-colour path,
  * so it inherits the surrounding text colour and needs no remote asset.
  */
+import type { ReactElement } from 'react'
+
 export type MarkName = 'settings' | 'wechat' | 'wecom' | 'webhook' | 'bell'
 
 interface MarkSpec {
@@ -48,7 +50,7 @@ const MARKS: Record<MarkName, MarkSpec> = {
 }
 
 /** One menu mark, sized to the label it sits above. */
-export function Mark(props: { name: MarkName; size?: number; color?: string }): JSX.Element {
+export function Mark(props: { name: MarkName; size?: number; color?: string }): ReactElement {
   const spec = MARKS[props.name]
   const size = props.size ?? 20
   const color = props.color ?? 'currentColor'

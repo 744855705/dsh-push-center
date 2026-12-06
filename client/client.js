@@ -2456,7 +2456,7 @@ function Mark(props) {
 }
 // src/client/components.tsx
 /** Shared visual primitives for the settings page. */
-const BORDER = "1px solid var(--dsw-alias-border-secondary, #e5e7eb)";
+const BORDER = "1px solid var(--dsw-alias-border-l2, #e5e7eb)";
 const S = {
 	layout: {
 		display: "flex",
@@ -2499,7 +2499,7 @@ const S = {
 		padding: "7px 4px",
 		borderRadius: "8px",
 		border: BORDER,
-		background: "var(--dsw-alias-bg-secondary, rgba(127,127,127,0.08))",
+		background: "var(--dsw-alias-bg-layer-2, rgba(127,127,127,0.08))",
 		color: "inherit",
 		cursor: "pointer",
 		fontSize: "11px",
@@ -2572,7 +2572,7 @@ const S = {
 		boxSizing: "border-box",
 		padding: "6px 8px",
 		borderRadius: "6px",
-		border: "1px solid var(--dsw-alias-border-secondary, #d4d4d8)",
+		border: "1px solid var(--dsw-alias-border-l2, #d4d4d8)",
 		background: "transparent",
 		color: "inherit",
 		fontSize: "13px"
@@ -2602,7 +2602,7 @@ const S = {
 	button: {
 		padding: "6px 14px",
 		borderRadius: "7px",
-		border: "1px solid var(--dsw-alias-border-secondary, #d4d4d8)",
+		border: "1px solid var(--dsw-alias-border-l2, #d4d4d8)",
 		background: "transparent",
 		color: "inherit",
 		cursor: "pointer",
@@ -2612,7 +2612,7 @@ const S = {
 		padding: "6px 16px",
 		borderRadius: "7px",
 		border: "1px solid transparent",
-		background: "var(--dsw-alias-bg-accent, #2563eb)",
+		background: "var(--dsw-alias-brand-primary, #2563eb)",
 		color: "#fff",
 		cursor: "pointer",
 		fontSize: "13px"
@@ -2632,17 +2632,17 @@ const S = {
 		width: "36px",
 		height: "20px",
 		borderRadius: "999px",
-		background: "var(--dsw-alias-bg-secondary, rgba(127,127,127,0.32))",
-		border: "1px solid var(--dsw-alias-border-secondary, #d4d4d8)",
+		background: "var(--dsw-alias-bg-layer-2, rgba(127,127,127,0.32))",
+		border: "1px solid var(--dsw-alias-border-l2, #d4d4d8)",
 		transition: "background 120ms ease",
 		boxSizing: "border-box"
 	},
 	switchOn: {
-		background: "var(--dsw-alias-bg-accent, #2563eb)",
+		background: "var(--dsw-alias-brand-primary, #2563eb)",
 		borderColor: "transparent"
 	},
 	switchFocus: {
-		outline: "2px solid var(--dsw-alias-bg-accent, #2563eb)",
+		outline: "2px solid var(--dsw-alias-brand-primary, #2563eb)",
 		outlineOffset: "2px"
 	},
 	switchInput: {
@@ -3885,7 +3885,7 @@ function SettingsPage(props) {
 					error === null ? null : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 						style: {
 							...S.note,
-							color: "var(--dsw-alias-text-danger, #dc2626)"
+							color: "var(--dsw-alias-state-error-primary, #dc2626)"
 						},
 						children: error
 					})

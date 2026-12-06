@@ -1,8 +1,7 @@
 {
   "meta": {
     "title": "Push",
-    "description": "Pushes DSH completions, pauses, failures, approvals, questions and task progress to WeChat and WeCom, with replies, conversation continuation and proactive pushes.",
-    "detail": "docs/DETAIL.md"
+    "description": "Pushes DSH completions, pauses, failures, approvals, questions and task progress to WeChat and WeCom, with replies, conversation continuation and proactive pushes."
   },
   "ui": {
     "nav": "Push",
