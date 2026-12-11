@@ -17,9 +17,9 @@ test('the plugin module exposes the named-export form the Loader unwraps', () =>
   assert.equal(standard.validate({}).issues, undefined)
 })
 
-test('push_message declares an environment-independent tool', () => {
+test('push_message declares a host-independent tool', () => {
   const tool = createPushTool({} as never)
-  assert.equal(tool.environment, 'independent')
+  assert.equal(tool.host, 'independent')
 })
 
 test('the bundle no longer declares a detail document kept outside the repository', async () => {
@@ -29,7 +29,7 @@ test('the bundle no longer declares a detail document kept outside the repositor
     engines: { dsh: string }
   }
   assert.equal(manifest.files.includes('docs/DETAIL.md'), false)
-  assert.equal(manifest.engines.dsh, '^0.2.3-alpha.2')
+  assert.equal(manifest.engines.dsh, '^0.3.0-alpha.1')
   for (const locale of ['en', 'zh']) {
     const meta = JSON.parse(readFileSync(new URL(`../locale/${locale}.json`, import.meta.url), 'utf8')) as {
       meta: { detail?: string }
