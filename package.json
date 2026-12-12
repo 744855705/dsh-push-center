@@ -1,6 +1,6 @@
 {
   "name": "dsh-push-center",
-  "version": "0.1.0",
+  "version": "0.3.0-rc.1.0.1",
   "description": "Push DSH notifications to WeChat and WeCom, with remote replies and proactive pushes.",
   "type": "module",
   "main": "lib/index.js",
@@ -19,7 +19,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-alpha.1"
+    "dsh": "^0.3.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -62,8 +62,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-atomic-write": "0.3.0-alpha.1",
-    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
+    "@deepseek-ai/dsh-atomic-write": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
     "@wecom/aibot-node-sdk": "^1.0.7",
     "qrcode": "^1.5.4"
   },
