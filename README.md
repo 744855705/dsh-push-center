@@ -17,13 +17,13 @@
 
     dsh plugin --profile web add github:744855705/dsh-push-center
 
-前置条件：Node ≥ 20、DSH `^0.3.0-rc.3`（即 ≥ 0.3.0-rc.3 且 < 0.4.0，与 `engines.dsh` 一致）。仓库里**直接包含构建产物**（`lib/`、`client/client.js`），
+前置条件：Node ≥ 20、DSH `^0.3.0-rc.4`（即 ≥ 0.3.0-rc.4 且 < 0.4.0，与 `engines.dsh` 一致）。仓库里**直接包含构建产物**（`lib/`、`client/client.js`），
 安装过程不跑任何构建脚本，因此不需要改 pnpm 的 `allowBuilds`；装完重启 DSH 即可。
 
 也可以从本地包或本地源码目录安装：
 
     npm pack
-    dsh plugin --profile web add /绝对路径/dsh-push-center-0.3.0-rc.3.0.1.tgz
+    dsh plugin --profile web add /绝对路径/dsh-push-center-0.3.0-rc.4.0.1.tgz
 
     # 或直接从源码目录装（该目录的 lib/ 与 client/ 必须在）
     dsh plugin --profile web add /绝对路径/dsh-push-center
