@@ -30,8 +30,8 @@ test('the bundle no longer declares a detail document kept outside the repositor
     engines: { dsh: string }
   }
   assert.equal(manifest.files.includes('docs/DETAIL.md'), false)
-  assert.equal(manifest.version, '0.3.0-rc.1.0.1')
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.1')
+  assert.equal(manifest.version, '0.3.0-rc.3.0.1')
+  assert.equal(manifest.engines.dsh, '^0.3.0-rc.3')
   for (const locale of ['en', 'zh']) {
     const meta = JSON.parse(readFileSync(new URL(`../locale/${locale}.json`, import.meta.url), 'utf8')) as {
       meta: { detail?: string }
